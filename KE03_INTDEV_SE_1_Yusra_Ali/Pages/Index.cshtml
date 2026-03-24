@@ -1,0 +1,203 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-page">
+    <section class="hero-section">
+        <div class="hero-content">
+            <p class="hero-label">DESIGNER BAGS COLLECTION</p>
+            <h1>Welkom bij mijn webshop</h1>
+            <p class="hero-subtitle">
+                Ontdek tijdloze tassen met een elegante en minimalistische uitstraling.
+            </p>
+            <a asp-page="/Products/Index" class="shop-btn">Shop nu</a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-text">
+            <h2>Over de shop</h2>
+            <p>
+                Welkom in mijn webshop vol stijlvolle designer tassen.
+                Mijn collectie is geïnspireerd op moderne elegantie, zachte neutrale kleuren
+                en een luxe uitstraling voor elke dag.
+            </p>
+            <p>
+                Van schoudertassen tot handtassen: elk item is geselecteerd om jouw outfit
+                een verfijnde touch te geven.
+            </p>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <h2>Uitgelichte producten</h2>
+
+        <div class="featured-grid">
+            <div class="featured-card">
+                <img src="/img/Lyla Tubular Black.png" alt="Lyla Tubular Black" />
+                <h3>Lyla Tubular Black</h3>
+                <p class="price">€280.00</p>
+                <a asp-page="/Products/Index" class="card-btn">Bekijk collectie</a>
+            </div>
+
+            <div class="featured-card">
+                <img src="/img/Mini Behn Creme.png" alt="Mini Behn Creme" />
+                <h3>Mini Behn Creme</h3>
+                <p class="price">€350.00</p>
+                <a asp-page="/Products/Index" class="card-btn">Bekijk collectie</a>
+            </div>
+
+            <div class="featured-card">
+                <img src="/img/Chance Bucket Creme.png" alt="Chance Bucket Creme" />
+                <h3>Chance Bucket Creme</h3>
+                <p class="price">€105.00</p>
+                <a asp-page="/Products/Index" class="card-btn">Bekijk collectie</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    .home-page {
+        width: 100%;
+    }
+
+    .hero-section {
+        background: linear-gradient(to bottom, #f7f4f1, #ffffff);
+        padding: 5rem 1.5rem 4rem 1.5rem;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .hero-label {
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        color: #8a7f74;
+        margin-bottom: 1rem;
+    }
+
+    .hero-section h1 {
+        font-size: 3.2rem;
+        font-weight: 300;
+        margin-bottom: 1rem;
+        color: #222;
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+        color: #666;
+        margin-bottom: 2rem;
+    }
+
+    .shop-btn {
+        display: inline-block;
+        background-color: #222;
+        color: white;
+        padding: 0.85rem 1.6rem;
+        text-decoration: none;
+        font-size: 1rem;
+        border-radius: 2px;
+        transition: 0.2s ease;
+    }
+
+        .shop-btn:hover {
+            background-color: #444;
+            color: white;
+        }
+
+    .about-section {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 2rem 1.5rem;
+        text-align: center;
+    }
+
+    .about-text h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 400;
+    }
+
+    .about-text p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #555;
+        max-width: 750px;
+        margin: 0 auto 1rem auto;
+    }
+
+    .featured-section {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem 1.5rem;
+    }
+
+        .featured-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+    }
+
+    .featured-card {
+        text-align: center;
+        background-color: #fff;
+    }
+
+        .featured-card img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: contain;
+            background-color: #f3f3f3;
+            margin-bottom: 1rem;
+        }
+
+        .featured-card h3 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .featured-card .price {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+    .card-btn {
+        display: inline-block;
+        padding: 0.7rem 1.2rem;
+        border: 1px solid #222;
+        color: #222;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .card-btn:hover {
+            background-color: #222;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+    }
+</style>

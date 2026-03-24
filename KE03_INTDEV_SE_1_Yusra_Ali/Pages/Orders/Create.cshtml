@@ -1,0 +1,334 @@
+﻿@page
+@model KE03_INTDEV_SE_1_Yusra_Ali.Pages.Orders.CreateModel
+@{
+    ViewData["Title"] = "Je winkelwagen";
+}
+
+<div class="cart-page">
+    <div class="cart-header">
+        <div>
+            <h1>Je winkelwagen</h1>
+            <p>Bekijk je geselecteerde items en rond je bestelling af.</p>
+        </div>
+    </div>
+
+    @if (Model.Winkelwagen.Any())
+    {
+        <div class="cart-card">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Categorie</th>
+                        <th>Aantal</th>
+                        <th>Prijs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Winkelwagen)
+                    {
+                        <tr>
+                            <td>
+                                <span class="product-name">@product.ProductName</span>
+                            </td>
+                            <td>@product.Category</td>
+                            <td>
+                                <div class="quantity-controls">
+                                    <form method="post" asp-page-handler="Decrease" asp-route-productId="@product.ProductID">
+                                        <button type="submit" class="qty-btn">−</button>
+                                    </form>
+
+                                    <span class="qty-number">@product.Quantity</span>
+
+                                    <form method="post" asp-page-handler="Increase" asp-route-productId="@product.ProductID">
+                                        <button type="submit" class="qty-btn">+</button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="price-actions">
+                                    <span class="price">
+                                        € @((product.Price * product.Quantity).ToString("0.00"))
+                                    </span>
+
+                                    <form method="post" asp-page-handler="Remove" asp-route-productId="@product.ProductID">
+                                        <button type="submit" class="remove-btn" title="Verwijder uit winkelwagen">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="summary-box">
+                    <p class="summary-label">Totaal</p>
+                    <h3>€ @Model.Winkelwagen.Sum(p => p.Price * p.Quantity).ToString("0.00")</h3>
+
+                    <form method="post">
+                        <button type="submit" class="checkout-btn">Bestelling Plaatsen</button>
+                    </form>
+
+                    <a asp-page="/Products/Index" class="continue-link">Verder shoppen</a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-cart">
+            <h2>Je winkelwagen is leeg</h2>
+            <p>Ga naar de collectie en voeg je favoriete tas toe.</p>
+            <a asp-page="/Products/Index" class="continue-shopping-btn">Bekijk producten</a>
+        </div>
+    }
+</div>
+
+<style>
+    .cart-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem 1rem;
+    }
+
+    .cart-header {
+        margin-bottom: 2rem;
+    }
+
+        .cart-header h1 {
+            font-size: 2.7rem;
+            font-weight: 400;
+            margin: 0;
+            color: #222;
+        }
+
+        .cart-header p {
+            margin: 0.5rem 0 0 0;
+            color: #777;
+            font-size: 1rem;
+        }
+
+    .cart-card {
+        background-color: #fff;
+        border: 1px solid #ececec;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .cart-table thead {
+            background-color: #f8f6f3;
+        }
+
+        .cart-table th {
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .cart-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #efefef;
+            vertical-align: middle;
+        }
+
+    .product-name {
+        font-size: 1.05rem;
+        color: #222;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .qty-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #d9d9d9;
+        background-color: #fff;
+        color: #222;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .qty-btn:hover {
+            background-color: #f5f5f5;
+            border-color: #bbb;
+        }
+
+    .qty-number {
+        min-width: 20px;
+        text-align: center;
+        font-size: 1rem;
+        color: #222;
+    }
+
+    .price-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .price {
+        font-size: 1.05rem;
+        color: #222;
+        font-weight: 500;
+    }
+
+    .remove-btn {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #e8c9c9;
+        background-color: #fff;
+        color: #b55;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .remove-btn:hover {
+            background-color: #fff5f5;
+            border-color: #d89b9b;
+        }
+
+    .cart-summary {
+        display: flex;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        background-color: #fafafa;
+    }
+
+    .summary-box {
+        min-width: 280px;
+        text-align: right;
+    }
+
+    .summary-label {
+        margin: 0;
+        color: #777;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .summary-box h3 {
+        margin: 0.4rem 0 1.25rem 0;
+        font-size: 2rem;
+        font-weight: 500;
+        color: #222;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        background-color: #222;
+        color: white;
+        border: none;
+        padding: 0.95rem 1.2rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s ease;
+        margin-bottom: 0.9rem;
+    }
+
+        .checkout-btn:hover {
+            background-color: #444;
+        }
+
+    .continue-link {
+        color: #555;
+        text-decoration: none;
+        font-size: 0.95rem;
+    }
+
+        .continue-link:hover {
+            text-decoration: underline;
+        }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 2rem;
+        border: 1px solid #ececec;
+        background-color: #fff;
+    }
+
+        .empty-cart h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-cart p {
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+    .continue-shopping-btn {
+        display: inline-block;
+        padding: 0.85rem 1.4rem;
+        border: 1px solid #222;
+        color: #222;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .continue-shopping-btn:hover {
+            background-color: #222;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+        .cart-header h1 {
+            font-size: 2rem;
+        }
+
+        .cart-table thead {
+            display: none;
+        }
+
+        .cart-table,
+        .cart-table tbody,
+        .cart-table tr,
+        .cart-table td {
+            display: block;
+            width: 100%;
+        }
+
+            .cart-table tr {
+                padding: 1rem;
+                border-bottom: 1px solid #efefef;
+            }
+
+            .cart-table td {
+                border: none;
+                padding: 0.5rem 0;
+            }
+
+        .price-actions {
+            justify-content: space-between;
+        }
+
+        .cart-summary {
+            justify-content: stretch;
+        }
+
+        .summary-box {
+            width: 100%;
+            min-width: unset;
+            text-align: left;
+        }
+    }
+</style>

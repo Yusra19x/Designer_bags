@@ -1,0 +1,226 @@
+﻿@page
+@model KE03_INTDEV_SE_1_Yusra_Ali.Pages.Orders.HistoryModel
+@{
+    ViewData["Title"] = "Ordergeschiedenis";
+}
+
+<div class="history-page">
+    <div class="history-header">
+        <h1>Ordergeschiedenis</h1>
+        <p>Bekijk hier al je geplaatste bestellingen.</p>
+    </div>
+
+    @if (Model.GroupedOrders.Any())
+    {
+        <div class="history-list">
+            @foreach (var orderGroup in Model.GroupedOrders)
+            {
+                <div class="order-card">
+                    <div class="order-card-header">
+                        <div>
+                            <p class="order-label">Bestelling</p>
+                            <h3>#@orderGroup.GroupNumber</h3>
+                        </div>
+
+                        <div class="order-meta">
+                            <p><strong>Datum:</strong> @orderGroup.Date.ToString("dd MMMM yyyy HH:mm")</p>
+                            <p><strong>Totaal:</strong> € @orderGroup.TotalAmount.ToString("0.00")</p>
+                        </div>
+                    </div>
+
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Aantal</th>
+                                <th>Bedrag</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in orderGroup.Items)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Quantity</td>
+                                    <td>€ @item.Price.ToString("0.00")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-history">
+            <h2>Nog geen bestellingen</h2>
+            <p>Je hebt nog geen bestellingen geplaatst.</p>
+            <a asp-page="/Products/Index" class="shop-btn">Bekijk producten</a>
+        </div>
+    }
+</div>
+
+<style>
+    .history-page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem 1rem;
+    }
+
+    .history-header {
+        margin-bottom: 2rem;
+    }
+
+        .history-header h1 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin: 0;
+            color: #222;
+        }
+
+        .history-header p {
+            margin-top: 0.5rem;
+            color: #777;
+            font-size: 1rem;
+        }
+
+    .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .order-card {
+        background-color: #fff;
+        border: 1px solid #ececec;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .order-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        background-color: #f8f6f3;
+        border-bottom: 1px solid #ececec;
+        gap: 1rem;
+    }
+
+    .order-label {
+        margin: 0;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #888;
+    }
+
+    .order-card-header h3 {
+        margin: 0.2rem 0 0 0;
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #222;
+    }
+
+    .order-meta {
+        text-align: right;
+    }
+
+        .order-meta p {
+            margin: 0.2rem 0;
+            color: #444;
+        }
+
+    .order-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .order-table th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            background-color: white;
+            border-bottom: 1px solid #ececec;
+            color: #333;
+        }
+
+        .order-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f1f1f1;
+            color: #222;
+        }
+
+        .order-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .empty-history {
+        text-align: center;
+        padding: 4rem 2rem;
+        border: 1px solid #ececec;
+        background-color: #fff;
+    }
+
+        .empty-history h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-history p {
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+    .shop-btn {
+        display: inline-block;
+        padding: 0.85rem 1.4rem;
+        border: 1px solid #222;
+        color: #222;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .shop-btn:hover {
+            background-color: #222;
+            color: white;
+        }
+
+    @@media (max-width: 768px) {
+        .history-header h1 {
+            font-size: 2rem;
+        }
+
+        .order-card-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .order-meta {
+            text-align: left;
+        }
+
+        .order-table thead {
+            display: none;
+        }
+
+        .order-table,
+        .order-table tbody,
+        .order-table tr,
+        .order-table td {
+            display: block;
+            width: 100%;
+        }
+
+            .order-table tr {
+                padding: 1rem 1.5rem;
+                border-bottom: 1px solid #f1f1f1;
+            }
+
+            .order-table td {
+                padding: 0.35rem 0;
+                border: none;
+            }
+    }
+</style>

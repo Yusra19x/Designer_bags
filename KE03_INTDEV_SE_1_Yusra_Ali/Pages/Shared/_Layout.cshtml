@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Y/A Fashion</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/KE03_INTDEV_SE_1_Yusra_Ali.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="custom-navbar">
+            <div class="nav-container">
+                <a class="nav-logo" asp-page="/Index">Y/A Fashion</a>
+
+                <ul class="nav-links">
+                    <li><a asp-page="/Index">Home</a></li>
+                    <li><a asp-page="/Products/Index">Shop</a></li>
+                    <li><a asp-page="/Orders/Create">Bestellen</a></li>
+                    <li><a asp-page="/Orders/History">Account</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <a asp-page="/Orders/Create" title="Cart">
+                        <i class="bi bi-bag"></i>
+                    </a>
+                    <a asp-page="/Orders/History" title="Account">
+                        <i class="bi bi-person"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="custom-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h3>Y/A Fashion</h3>
+            </div>
+
+            <div class="footer-links">
+                <a asp-page="/Products/Index">Shop</a>
+                <a asp-page="/Orders/Create">Winkelwagen</a>
+                <a asp-page="/Orders/History">Bestellingen</a>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Y/A Fashion</span>
+            <span>contact@yafashion.com</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <style>
+        /* ===== NAVBAR ===== */
+        .custom-navbar {
+            width: 100%;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: #111;
+            font-family: "Georgia", serif;
+        }
+
+        /* MENU */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #333;
+                font-size: 0.95rem;
+                letter-spacing: 0.08em;
+                position: relative;
+                transition: 0.2s;
+            }
+
+                /* underline hover */
+                .nav-links a::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -4px;
+                    left: 0;
+                    width: 0%;
+                    height: 1px;
+                    background: black;
+                    transition: 0.3s;
+                }
+
+                .nav-links a:hover::after {
+                    width: 100%;
+                }
+
+                .nav-links a:hover {
+                    color: #000;
+                }
+
+        /* ICONS */
+        .nav-icons {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+            .nav-icons a {
+                color: #222;
+                font-size: 1.2rem;
+                transition: 0.2s;
+            }
+
+                .nav-icons a:hover {
+                    color: #000;
+                }
+
+        /* ===== GENERAL ===== */
+        body {
+            background-color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            padding-top: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .custom-footer {
+            margin-top: 4rem;
+            border-top: 1px solid #ece8df;
+            background-color: #faf8f4;
+            padding: 2.5rem 1.5rem 1.2rem 1.5rem;
+        }
+
+        .footer-top {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand h3 {
+            margin: 0 0 0.6rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #222;
+            font-family: "Georgia", serif;
+        }
+
+        .footer-brand p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+            .footer-links a {
+                text-decoration: none;
+                color: #444;
+                font-size: 0.95rem;
+                transition: 0.2s ease;
+            }
+
+                .footer-links a:hover {
+                    color: #9C8A4A;
+                }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+            .footer-socials a {
+                color: #444;
+                font-size: 1.15rem;
+                transition: 0.2s ease;
+                text-decoration: none;
+            }
+
+                .footer-socials a:hover {
+                    color: #9C8A4A;
+                }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 1.5rem auto 0 auto;
+            padding-top: 1rem;
+            border-top: 1px solid #e7e1d6;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: #888;
+            font-size: 0.88rem;
+        }
+
+        /* MOBILE */
+        @@media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+
+</body>
+</html>
